@@ -1,3 +1,6 @@
+# v1.4.1 (Dec 13, 2026)
+- Trigger port scan when pressing Enter after changing the port range
+
 # v1.4.0 (May 17, 2025)
 - Default to stopping process instead of terminating. Option to terminate if process doesn't stop.
 - Show longer process names instead of only the first 9 characters
