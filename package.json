@@ -22,7 +22,7 @@
 		"url": "https://github.com/henryjw/port-scanner-app/issues"
 	},
 	"engines": {
-		"node": "14.x.x"
+		"node": ">=18.0.0"
 	},
 	"scripts": {
 		"init": "npm install && husky install",
@@ -38,6 +38,7 @@
 		"build:project": "npm run build:client && npm run build:desktop",
 		"build-mac-x64": "npm run build:project && NOTARIZE=false electron-builder --dir --mac dmg --x64",
 		"build-mac-arm64": "npm run build:project && NOTARIZE=false electron-builder --dir --mac dmg --arm64",
+		"release:mac-arm64": "npm run build:project && electron-builder --mac dmg --arm64 --publish never",
 		"build-win": "electron-builder --dir --win nsis zip",
 		"build-win-32bit": "npm run build:project && electron-builder --dir --win portable --ia32",
 		"build-lnx": "npm run build:project && electron-builder --dir --linux appImage deb rpm",
@@ -45,6 +46,7 @@
 		"test": "jest app",
 		"docs": "git submodule update --recursive && markserv ./README.md",
 		"lint": "npm run lint-prettify && eslint . --cache --ext .ts,.js",
+		"lint:ci": "eslint . --ext .ts,.js",
 		"lint-fix": "npm run lint-prettify && eslint . --cache --ext .ts,.js --fix",
 		"lint-prettify": "prettier --write **/*.{ts,scss,md,json}",
 		"git-pull": "git pull --recursive",
@@ -74,7 +76,7 @@
 		"@rollup/plugin-typescript": "^8.2.1",
 		"@tsconfig/svelte": "^1.0.10",
 		"@types/bootstrap": "^5.0.16",
-		"@types/jest": "^26.0.22",
+		"@types/jest": "^27.5.2",
 		"@types/node": "^14.14.37",
 		"@types/shelljs": "^0.8.8",
 		"@typescript-eslint/eslint-plugin": "^4.21.0",
@@ -97,7 +99,6 @@
 		"jest": "^27.3.1",
 		"json": "^10.0.0",
 		"markserv": "^1.17.4",
-		"node-sass": "^6.0.1",
 		"nodemon": "^2.0.22",
 		"nunjucks": "^3.2.3",
 		"pm2": "^5.1.2",
@@ -112,18 +113,15 @@
 		"rollup-plugin-svelte": "^7.1.0",
 		"rollup-plugin-terser": "^7.0.2",
 		"rollup-plugin-ts-paths": "^1.0.5",
-		"rollup-plugin-typescript2": "^0.30.0",
 		"sass": "^1.32.8",
 		"shelljs": "^0.8.4",
 		"svelte": "^3.37.0",
 		"svelte-check": "^1.4.0",
 		"svelte-preprocess": "^4.7.0",
-		"ts-jest": "^26.5.4",
+		"ts-jest": "^27.1.5",
 		"ts-node": "^9.1.1",
 		"tslib": "^2.2.0",
-		"ttypescript": "^1.5.12",
 		"typescript": "^4.2.4",
-		"typescript-transform-paths": "^2.2.3",
 		"yargs": "^16.2.0"
 	},
 	"build": {

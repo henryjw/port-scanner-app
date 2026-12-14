@@ -6,8 +6,6 @@ import livereload from "rollup-plugin-livereload";
 import { terser } from "rollup-plugin-terser";
 import sveltePreprocess from "svelte-preprocess";
 import typescript from "@rollup/plugin-typescript";
-import ttypescript from "ttypescript";
-import tsPlugin from "rollup-plugin-typescript2";
 import css from "rollup-plugin-css-only";
 import copy from "rollup-plugin-copy";
 import json from "@rollup/plugin-json";
@@ -101,11 +99,9 @@ export default {
 		}),
 		commonjs(),
 		typescript({
+			include: ["**/*.ts", "**/*.tsx"],
 			sourceMap: true,
 			inlineSources: !production,
-		}),
-		tsPlugin({
-			typescript: ttypescript
 		}),
 		// we'll extract any component CSS out into
 		// a separate file - better for performance
