@@ -6,7 +6,15 @@ For instance, port 8080 is a port commonly used for development. So if it's in u
 
 Built on top of [Svelte Electron Boilerplate](https://github.com/ptkdev-boilerplate/svelte-electron-boilerplate).
 
-### App Screenshots
+## Install App
+There are pre-built binaries in the [Releases](https://github.com/henryjw/port-scanner-app/releases) section.
+
+If you get an error running the app on macOS, you'll need to remove the quarantine flag since the build is not signed:
+```sh
+xattr -dr com.apple.quarantine <path_to_app>
+```
+
+## App Screenshots
 
 ![app](docs/images/app-screenshot.png)
 
@@ -16,7 +24,7 @@ Built on top of [Svelte Electron Boilerplate](https://github.com/ptkdev-boilerpl
 
 
 ## Running the App
-There are pre-built binaries in the [Releases](https://github.com/henryjw/port-scanner-app/releases) section. Otherwise, run the `build` script for your platform.
+Run the `build` script for your platform.
 
 ### Build Scripts
 - MacOS 	- `npm run build-mac`
