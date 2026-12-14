@@ -65,11 +65,22 @@
 		setSetting(key, value);
 	};
 
+	const handleSubmit = (): void => {
+		if (isScanning) {
+			return;
+		}
+		if (restrictedRangeEnabled) {
+			updateSetting(SETTING_KEYS.startPort, startPort);
+			updateSetting(SETTING_KEYS.endPort, endPort);
+		}
+		performScan();
+	};
+
 	onMount(performScan);
 </script>
 
 <div class="container">
-	<form id="scanner-form">
+	<form id="scanner-form" on:submit|preventDefault={handleSubmit}>
 		<div>
 			<input
 				type="checkbox"
@@ -78,23 +89,25 @@
 			/>
 			<span>Only test ports between</span>
 			<input
-				type=number
+				type="number"
 				bind:value={startPort}
 				min={MIN_PORT_NUMBER}
 				max={MAX_PORT_NUMBER}
+				required
 				disabled={!restrictedRangeEnabled}
 				on:change={e => updateSetting(SETTING_KEYS.startPort, e.target.value)}
 			/>
 			<span>and</span>
 			<input
-				type=number
+				type="number"
 				bind:value={endPort}
 				min={MIN_PORT_NUMBER}
 				max={MAX_PORT_NUMBER}
+				required
 				disabled={!restrictedRangeEnabled}
 				on:change={e => updateSetting(SETTING_KEYS.endPort, e.target.value)}
 			/>
-			<button id="btn-scan" class="btn btn-primary" type="button" on:click={performScan} disabled={isScanning}>SCAN</button>
+			<button id="btn-scan" class="btn btn-primary" type="submit" disabled={isScanning}>SCAN</button>
 		</div>
 
 		<div hidden={!IS_WINDOWS}>
